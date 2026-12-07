@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Unlock silent notifications">
+  <rect width="512" height="512" fill="none"/>
+  <!-- Bell body -->
+  <path fill="none" stroke="#14201a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"
+        d="M 160 220
+           C 160 150, 210 110, 256 110
+           C 302 110, 352 150, 352 220
+           L 352 300
+           L 400 360
+           L 112 360
+           Z"/>
+  <path fill="none" stroke="#14201a" stroke-width="28" stroke-linecap="round"
+        d="M 220 390 C 230 420, 282 420, 292 390"/>
+  <!-- Open lock badge -->
+  <path fill="none" stroke="#1b7f5a" stroke-width="22" stroke-linecap="round"
+        d="M 380 200 V 160 C 380 130 404 110 434 110 C 464 110 480 130 480 160"/>
+  <rect x="360" y="200" width="120" height="96" rx="22" fill="#1b7f5a"/>
+  <circle cx="420" cy="240" r="12" fill="#ffffff"/>
+  <rect x="414" y="240" width="12" height="32" rx="4" fill="#ffffff"/>
+</svg>

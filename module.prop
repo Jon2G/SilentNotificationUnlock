@@ -1,0 +1,9 @@
+id=SilentNotificationUnlock
+name=Silent Notification Unlock
+version=v0.1.0
+versionCode=1
+author=Jon2G
+description=Unlocks Settings notification channel Importance (Silent) for OEM/system-locked channels. Requires LSPosed → Settings + System Framework.
+updateJson=https://raw.githubusercontent.com/Jon2G/SilentNotificationUnlock/main/update.json
+webuiIcon=icon.png
+actionIcon=icon.png

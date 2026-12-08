@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Register the LSPosed module with Settings + System Framework scope.
+# Register the LSPosed module with Settings + System Framework + SystemUI scope.
 # Prefer PackageManager /data/app path (Magisk-only apk_path often fails to inject).
 set -euo pipefail
 SERIAL="${1:-$(adb get-serialno)}"
@@ -24,8 +24,11 @@ sqlite3 "$OUT" "INSERT OR REPLACE INTO modules(module_pkg_name, apk_path) VALUES
 sqlite3 "$OUT" "INSERT OR REPLACE INTO modules_state(module_pkg_name, user_id, enabled, scope_request_blocked) VALUES ('$PKG', 0, 1, 0);"
 sqlite3 "$OUT" "DELETE FROM scope WHERE module_pkg_name='$PKG';"
 sqlite3 "$OUT" "INSERT OR REPLACE INTO scope(module_pkg_name, app_pkg_name, user_id) VALUES ('$PKG', 'com.android.settings', 0);"
-# LSPosed uses 'system' for system_server (framework)
+# Scope DB: "system" is System Framework, "android" is Android System.
+# APK xposedscope lists the opposite names; LSPosed swaps them for the recommended list.
 sqlite3 "$OUT" "INSERT OR REPLACE INTO scope(module_pkg_name, app_pkg_name, user_id) VALUES ('$PKG', 'system', 0);"
+sqlite3 "$OUT" "INSERT OR REPLACE INTO scope(module_pkg_name, app_pkg_name, user_id) VALUES ('$PKG', 'android', 0);"
+sqlite3 "$OUT" "INSERT OR REPLACE INTO scope(module_pkg_name, app_pkg_name, user_id) VALUES ('$PKG', 'com.android.systemui', 0);"
 adb -s "$SERIAL" push "$OUT" /data/local/tmp/modules_config.db >/dev/null
 adb -s "$SERIAL" shell 'su -c "cp /data/local/tmp/modules_config.db /data/adb/lspd/config/modules_config.db; rm -f /data/adb/lspd/config/modules_config.db-wal /data/adb/lspd/config/modules_config.db-shm; chmod 666 /data/adb/lspd/config/modules_config.db"'
-echo "Enabled $PKG → $APK_PATH (com.android.settings + system) on $SERIAL — reboot required"
+echo "Enabled $PKG → $APK_PATH (System Framework + Android System + Settings + SystemUI) on $SERIAL — reboot required"

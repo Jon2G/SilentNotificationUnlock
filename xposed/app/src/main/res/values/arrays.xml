@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- LSPosed swaps legacy names: "android" → System Framework, "system" → Android System. -->
     <string-array name="xposed_scope">
-        <item>com.android.settings</item>
+        <item>android</item>
         <item>system</item>
+        <item>com.android.settings</item>
+        <item>com.android.systemui</item>
     </string-array>
 </resources>
